@@ -1,0 +1,65 @@
+.summary-item {
+  /* Each category modifier sets the accent text colour and the row tint. */
+  --accent: var(--color-navy-950);
+  --tint: var(--color-blue-50);
+
+  display: flex;
+  flex-wrap: wrap; /* score drops under the label when text is enlarged (200%) */
+  gap: var(--space-100) var(--space-200);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding: var(--space-200);
+  background-color: var(--tint);
+  border-radius: var(--radius-row);
+}
+
+.summary-item--reaction {
+  --accent: var(--color-red-text);
+  --tint: var(--color-red-50);
+}
+
+.summary-item--memory {
+  --accent: var(--color-yellow-text);
+  --tint: var(--color-yellow-50);
+}
+
+.summary-item--verbal {
+  --accent: var(--color-green-text);
+  --tint: var(--color-green-50);
+}
+
+.summary-item--visual {
+  --accent: var(--color-blue-text);
+  --tint: var(--color-blue-50);
+}
+
+.summary-item__label {
+  display: flex;
+  gap: var(--space-200);
+  align-items: center;
+  color: var(--accent);
+}
+
+.summary-item__icon {
+  flex-shrink: 0;
+}
+
+.summary-item__score {
+  display: flex;
+  gap: var(--space-100);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.summary-item__max {
+  /* Design: navy at 50% (2.6:1). 73% is the lowest opacity that passes AA on every tint (axe). */
+  opacity: 0.73;
+}
+
+@media (width >= 48em) {
+  .summary-item {
+    padding-inline: 1.1875rem;
+    font-size: 1.125rem;
+  }
+}
