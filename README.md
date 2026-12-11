@@ -1,110 +1,158 @@
-# Frontend Mentor - Results summary component
+# Frontend Mentor - Results summary component solution
 
-![Design preview for the Results summary component coding challenge](./preview.jpg)
+This is a solution to the [Results summary component challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/results-summary-component-CE_K6s0maV). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Component breakdown](#component-breakdown)
+  - [How the CSS is organised](#how-the-css-is-organised)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [Colour changes for contrast](#colour-changes-for-contrast)
+  - [What I learned](#what-i-learned)
+  - [Checks](#checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML and CSS.**
+A test-results card that shows an overall score and a score per category. Built in React as the first project of Frontend Mentor's JavaScript frameworks and libraries path: the whole card renders from `data.json`, and the overall score is computed from it.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this results summary component and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-We provide the data for the results in a local `data.json` file. So you can use that to add the results and total score dynamically if you choose.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 - **Bonus**: Use the local JSON data to dynamically populate the content
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![The card at 1440px: a violet panel with "Your Result", 76 of 100 in a circle, "Great" and a short message; beside it a white Summary panel with Reaction 80, Memory 92, Verbal 61 and Visual 72 out of 100 in tinted rows, and a Continue button](./screenshots/desktop.jpg)
 
-## Where to find everything
+<img src="./screenshots/mobile.jpg" alt="The component on a 375px phone: the violet result panel spans the top with rounded bottom corners, and the Summary rows and Continue button stack below it." width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: _added after submitting_
+- Repository URL: [github.com/Avi-E-Koenig/results-summary-component](https://github.com/Avi-E-Koenig/results-summary-component)
+- Live Site URL: [avi-e-koenig.github.io/results-summary-component](https://avi-e-koenig.github.io/results-summary-component/)
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+Colours, type presets, spacing, radii and the shadow come from the Figma file's variables. The build was pixel-compared with the Figma frames at 375px, 768px and 1440px.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Built with
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- React 19 and TypeScript (strict), scaffolded with Vite's `react-ts` template
+- Plain CSS: one stylesheet imported per component, BEM class names, design tokens as custom properties
+- Vitest and Testing Library (7 tests)
+- oxlint, Stylelint (standard config) and Prettier
+- Hanken Grotesk, self-hosted as one variable font (weights 500 to 800)
+- GitHub Actions to build and deploy to GitHub Pages
 
-## Using AI coding assistants
+### Running it locally
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```bash
+npm ci
+npm run dev      # Vite dev server
+npm test         # Vitest
+npm run build    # tsc -b, then vite build into dist/
+```
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### Component breakdown
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```text
+App                 <main>, passes data.json down
+└─ ResultCard       the card and its layout; computes the average
+   ├─ ResultPanel   "Your Result": score circle, rating, message
+   └─ SummaryPanel  "Summary": the list and the Continue button
+      └─ SummaryItem ×4   one category row (icon, name, score)
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+- **Data flows one way.** `App` imports `data.json` and hands it to `ResultCard`; nothing below it knows where the data came from, so the card would work the same with results from an API.
+- **The average is a pure function** in [`src/results.ts`](./src/results.ts) (`averageScore`, rounded; 0 for an empty list), tested on its own. The design's 76 is the rounded mean of the four scores (76.25), so nothing is hardcoded.
+- **`SummaryItem` gets its colour from its category**: the row adds a `summary-item--{category}` modifier, and that modifier sets two custom properties (`--accent`, `--tint`). Adding a category means adding one CSS rule, not touching the component.
+- I stopped at four components. A separate `ScoreCircle` or `Button` would only ever be used once here, so they stayed as elements inside their panels.
 
-## Building your project
+### How the CSS is organised
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- [`src/styles/global.css`](./src/styles/global.css): the `@font-face`, every design token (colours, gradients, shadow, spacing, radii), a small reset and a `.visually-hidden` utility.
+- Each component imports its own stylesheet next to it (`ResultPanel/ResultPanel.css`, …), named with BEM after the component (`.result-panel__score`). Styles never reach into another component's classes, except `ResultCard` sizing its child panel on mobile.
+- Mobile first. One breakpoint at 48em (768px) turns the stacked layout into the two-column card; a 48em–64em range matches Figma's tablet frame (slightly narrower result column, 200px message).
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### Decisions the design left open
 
-## Deploying your project
+- **Figma shows Visual as 73; `data.json` says 72.** The data wins: it's the source the page renders from, and the average still rounds to 76.
+- **Continue goes nowhere**, because the brief gives it no destination. It's a real `<button type="button">`, with the gradient on hover and on keyboard focus plus a navy focus ring.
+- **Added: a hidden `<h1>` ("Results summary")**, so the visible "Your Result" and "Summary" are `<h2>`s and each panel is a labelled region.
+- **"80 / 100" reads as "80 out of 100"** to screen readers: the visible "/ 100" is `aria-hidden`, with a hidden "out of 100" next to it.
+- **On wide phones the summary stops at 30rem** and centres, instead of stretching edge to edge below the tablet breakpoint.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Colour changes for contrast
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+Several text colours in the design are below WCAG AA (4.5:1 for normal text, 3:1 for large text). I darkened the text only; icons and row tints keep the design colours.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+| Text                              | Design                     | Ratio   | Used        | Ratio |
+| --------------------------------- | -------------------------- | ------- | ----------- | ----- |
+| Reaction on #fff6f6               | #ff5555                    | 2.96    | #c94343     | 4.51  |
+| Memory on #fffbf4                 | #ffb21e                    | 1.75    | #976a11     | 4.64  |
+| Verbal on #f2fcf9                 | #00bb8f                    | 2.36    | #008364     | 4.53  |
+| "/ 100" on the tints              | navy at 50%                | 2.6     | navy at 73% | 4.70+ |
+| "of 100", message on the gradient | #cac9ff (52% for "of 100") | 1.9–4.5 | #d2d1ff     | 4.57+ |
+| "Your Result" on the gradient top | #cac9ff                    | 2.94    | #d2d1ff     | 3.31  |
 
-## Create a custom `README.md`
+"Your Result" is large text (24px bold) from tablet up, so 3:1 applies. On mobile the design sets it at 18px bold, just under the large-text line (14pt bold ≈ 18.67px), so it's 19px there, with the line height adjusted to keep the design's spacing.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### What I learned
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+**Thinking in components is mostly about where data stops.** Once `ResultCard` takes `results` as a prop, the panels only receive what they render (a score, a list), which made every piece easy to test without the JSON file.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+**Custom properties make modifiers cheap.** Each category modifier sets two variables, and the base rules are written once against them:
 
-## Submitting your solution
+```css
+.summary-item {
+  background-color: var(--tint);
+}
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+.summary-item__label {
+  color: var(--accent);
+}
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+.summary-item--memory {
+  --accent: var(--color-yellow-text);
+  --tint: var(--color-yellow-50);
+}
+```
 
-## Sharing your solution
+**A grid column's default minimum is `min-content`.** At 320px with 200% text, the score circle's minimum width made the whole column wider than the screen. `minmax(0, 1fr)` lets the column shrink, and the circle gets `max-width: 100%`.
 
-There are multiple places you can share your solution:
+### Checks
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+- Pixel comparison with the Figma frames: 0.5% of pixels differ at 1440px, 1.1% at 768px, 2.2% at 375px (mostly the darker text and Visual's 72).
+- axe-core (WCAG 2.2 A/AA): no violations at 375px and 1440px. axe can't read text on gradients, so those pairs were measured separately on the rendered page.
+- A sweep in Chromium, Firefox and WebKit from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow.
+- Keyboard: Tab reaches Continue, which shows the hover gradient and a focus ring.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+### Continued development
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+- Derive the rating ("Great") and the percentile message from the score once there's data for them; today they're static copy from the design.
 
-## Got feedback for us?
+### AI Collaboration
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+- I chose React with plain CSS for the whole path, the component split, and darkening the text colours to pass AA. Claude imported the Figma file, read the values from it, and drafted the components, styles, tests and this README.
+- Scripted checks compared the build with the Figma frames, ran axe-core, measured text contrast over the gradients, and swept screen sizes, zoom and text size in three browser engines.
 
-**Have fun building!** 🚀
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
