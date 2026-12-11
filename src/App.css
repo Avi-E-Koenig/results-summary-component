@@ -1,0 +1,8 @@
+@media (width >= 48em) {
+  .page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding-block: var(--space-400);
+  }
+}

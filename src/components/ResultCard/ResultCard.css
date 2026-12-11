@@ -1,0 +1,31 @@
+.result-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* min-content (the score circle) can't widen the page */
+}
+
+@media (width < 48em) {
+  .result-card > .summary-panel {
+    /* Keep the rows readable on wide phones instead of stretching edge to edge. */
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}
+
+@media (width >= 48em) {
+  .result-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(46rem, 100% - 5.125rem);
+    min-height: 32rem;
+    background-color: var(--color-white);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Tablet frame: the result column is a little narrower than the summary (338 / 348). */
+@media (48em <= width < 64em) {
+  .result-card {
+    grid-template-columns: minmax(0, 338fr) minmax(0, 348fr);
+  }
+}
