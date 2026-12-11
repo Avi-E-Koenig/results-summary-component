@@ -153,7 +153,7 @@ Several text colours in the design are below WCAG AA (4.5:1 for normal text, 3:1
 ### Continued development
 
 - Derive the rating ("Great") and the percentile message from the score once there's data for them; today they're static copy from the design.
-- Rebuild the card in plain HTML and CSS, then compare: what React actually earns on a static component (data-driven rows, the computed average, tests) against what it costs (a 200 KB bundle, a build step) for one card.
+- Rebuild the card in plain HTML and CSS, then compare: what React actually earns on a static component (data-driven rows, the computed average, tests) against what it costs (a 220 KB bundle, 69 KB gzipped, and a build step) for one card.
 - Keep the same component split as the path's projects get state: the next challenge (a product list with a cart) is where props alone stop being enough, and I want to see where this structure bends.
 
 ### AI Collaboration
