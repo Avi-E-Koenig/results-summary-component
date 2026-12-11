@@ -15,6 +15,7 @@ This is a solution to the [Results summary component challenge on Frontend Mento
   - [How the CSS is organised](#how-the-css-is-organised)
   - [Decisions the design left open](#decisions-the-design-left-open)
   - [Colour changes for contrast](#colour-changes-for-contrast)
+  - [What tripped me up](#what-tripped-me-up)
   - [What I learned](#what-i-learned)
   - [Checks](#checks)
   - [Continued development](#continued-development)
@@ -41,7 +42,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: _added after submitting_
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
 - Repository URL: [github.com/Avi-E-Koenig/results-summary-component](https://github.com/Avi-E-Koenig/results-summary-component)
 - Live Site URL: [avi-e-koenig.github.io/results-summary-component](https://avi-e-koenig.github.io/results-summary-component/)
 
@@ -110,6 +111,14 @@ Several text colours in the design are below WCAG AA (4.5:1 for normal text, 3:1
 | "Your Result" on the gradient top | #cac9ff                    | 2.94    | #d2d1ff     | 3.31  |
 
 "Your Result" is large text (24px bold) from tablet up, so 3:1 applies. On mobile the design sets it at 18px bold, just under the large-text line (14pt bold ≈ 18.67px), so it's 19px there, with the line height adjusted to keep the design's spacing.
+
+### What tripped me up
+
+**The design's text colours fail contrast in four places**, and the obvious fix (one brighter lavender) wasn't enough: "Your Result" sits on the lightest part of the gradient. axe can't measure text over a gradient at all, so those pairs were measured on the rendered page, and the mobile heading went from 18px to 19px to count as large text instead of turning white.
+
+**200% text pushed the page sideways at 320px.** The grid column's automatic minimum is the widest thing in it, here the score circle, so the column grew past the screen. See the last point under What I learned.
+
+**Testing Library left the previous test's DOM behind.** Its automatic cleanup needs Vitest globals, which this setup doesn't turn on, so `getByRole` found four buttons by the fourth test. The setup file now calls `cleanup` after each test.
 
 ### What I learned
 
